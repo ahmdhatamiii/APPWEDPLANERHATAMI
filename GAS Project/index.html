@@ -1836,7 +1836,28 @@
                 });
             }
 
-            /* 2. Fallback to Vercel Serverless Proxy / Standalone REST API */
+            /* 2. Direct GAS Exec URL (injected by build-vercel.js from GAS_EXEC_URL) */
+            if (window.__GAS_EXEC_URL__) {
+                try {
+                    const res = await fetch(window.__GAS_EXEC_URL__, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        cache: 'no-store',
+                        redirect: 'follow',
+                        body: JSON.stringify({ action, params })
+                    });
+                    const data = await res.json().catch(() => null);
+                    if (!res.ok) {
+                        throw new Error((data && data.message) || res.statusText || 'GAS Endpoint Error');
+                    }
+                    return data;
+                } catch (err) {
+                    console.warn('Direct GAS call warning for ' + action + ':', err);
+                    return { success: false, message: err && err.message ? err.message : 'Gagal terhubung ke Google Apps Script.' };
+                }
+            }
+
+            /* 3. Fallback to Serverless Proxy /api/gas if available */
             try {
                 const res = await fetch('/api/gas', {
                     method: 'POST',

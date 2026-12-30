@@ -1,7 +1,6 @@
 {
-  "rewrites": [
-    { "source": "/api/gas", "destination": "/api/gas.js" }
-  ],
+  "buildCommand": "node build-vercel.js",
+  "outputDirectory": "public",
   "headers": [
     {
       "source": "/(index.html)?",
