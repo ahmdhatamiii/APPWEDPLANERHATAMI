@@ -53,7 +53,7 @@ const manifest = {
 fs.writeFileSync(path.join(OUT_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2), 'utf8');
 
 // 3. Generate public/sw.js (Network-First untuk HTML agar update Vercel langsung tampil)
-const swContent = `const CACHE_NAME = 'akad-wedding-superapp-v3';
+const swContent = `const CACHE_NAME = 'akad-wedding-superapp-v4';
 const ASSETS_TO_CACHE = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', event => {

@@ -65,6 +65,11 @@
     </script>
 
     <style>
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
         body {
             background-color: #FAF7F2;
             color: #23201E;
@@ -154,7 +159,8 @@
                 background-image:
                     radial-gradient(circle at 50% -6%, rgba(86, 193, 255, 0.24) 0%, rgba(243, 248, 253, 0) 48%),
                     radial-gradient(circle at 92% 18%, rgba(125, 211, 252, 0.16) 0%, rgba(243, 248, 253, 0) 36%);
-                background-attachment: fixed;
+                min-height: 100vh;
+                min-height: 100dvh;
                 color: #0F172A !important;
                 font-family: 'Plus Jakarta Sans', sans-serif !important;
             }
@@ -165,14 +171,48 @@
                 letter-spacing: -0.025em;
             }
 
-            /* Mobile Sticky Top Header — Airy Frosted Glass */
+            /* Mobile Sticky Top Header — Airy Frosted Glass + iPhone Safe Area Top */
             header.mobile-app-header {
-                background: rgba(243, 248, 253, 0.86) !important;
+                background: rgba(243, 248, 253, 0.88) !important;
                 backdrop-filter: blur(18px);
                 -webkit-backdrop-filter: blur(18px);
                 color: #0F172A !important;
                 border-bottom: 1px solid rgba(219, 234, 254, 0.8) !important;
                 box-shadow: 0 4px 20px rgba(30, 136, 229, 0.05) !important;
+                padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem) !important;
+                padding-left: max(1rem, env(safe-area-inset-left, 0px)) !important;
+                padding-right: max(1rem, env(safe-area-inset-right, 0px)) !important;
+                padding-bottom: 0.75rem !important;
+            }
+
+            /* Ensure main scroll container clears bottom nav + iPhone Home Indicator */
+            main {
+                padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px)) !important;
+            }
+
+            /* Prevent awkward wrapping on 2-col KPI currency figures on narrow iPhones */
+            #cardTotalIncome,
+            #cardTotalExpense,
+            #cardRemainingTarget {
+                font-size: clamp(1rem, 4.3vw, 1.35rem) !important;
+                line-height: 1.25 !important;
+                white-space: nowrap !important;
+                font-variant-numeric: tabular-nums;
+                letter-spacing: -0.03em !important;
+            }
+
+            #ledgerIncomeTotal,
+            #ledgerExpenseTotal,
+            #ledgerNetTotal {
+                font-size: clamp(0.78rem, 3.3vw, 1rem) !important;
+                white-space: nowrap !important;
+                font-variant-numeric: tabular-nums;
+                letter-spacing: -0.025em !important;
+            }
+
+            #dashNetBalance {
+                font-size: clamp(1.75rem, 8.2vw, 2.5rem) !important;
+                font-variant-numeric: tabular-nums;
             }
 
             /* Mobile Reminder / Countdown Card */
@@ -356,7 +396,7 @@
                 color: #64748B !important;
             }
 
-            /* Search Bars & Form Inputs — Clean White Pill Cards */
+            /* Search Bars & Form Inputs — Clean White Pill Cards + Prevent iOS Safari Auto-Zoom */
             main input[type="text"],
             main input[type="number"],
             main input[type="date"],
@@ -367,6 +407,15 @@
                 border-radius: 16px !important;
                 box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
                 color: #0F172A !important;
+                font-size: 16px !important;
+                -webkit-appearance: none;
+                appearance: none;
+            }
+
+            input[type="date"] {
+                min-height: 44px;
+                display: block;
+                width: 100%;
             }
 
             main input:focus,
@@ -444,12 +493,16 @@
                 border-radius: 26px 26px 0 0;
                 box-shadow: 0 -10px 32px rgba(30, 136, 229, 0.09) !important;
                 padding-top: 0.45rem !important;
-                padding-bottom: max(0.55rem, env(safe-area-inset-bottom)) !important;
+                padding-left: max(0.5rem, env(safe-area-inset-left, 0px)) !important;
+                padding-right: max(0.5rem, env(safe-area-inset-right, 0px)) !important;
+                padding-bottom: max(0.6rem, env(safe-area-inset-bottom, 0px)) !important;
             }
 
             nav.mobile-bottom-nav button {
                 border-radius: 16px !important;
                 transition: all 0.2s ease !important;
+                flex: 1 1 0%;
+                min-width: 0;
             }
 
             nav.mobile-bottom-nav button.text-gold-dark {
@@ -461,7 +514,12 @@
                 color: #94A3B8 !important;
             }
 
-            /* Mobile Floating Quick Action Button — Signature Glowing Sky-Blue Orb */
+            /* Mobile Floating Quick Action Button — Float cleanly above bottom nav + iPhone Home Indicator */
+            .mobile-fab-wrap {
+                bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important;
+                right: max(1rem, env(safe-area-inset-right, 0px)) !important;
+            }
+
             .mobile-fab-btn {
                 background: linear-gradient(135deg, #56C1FF 0%, #1E88E5 100%) !important;
                 color: #FFFFFF !important;
@@ -473,7 +531,7 @@
                 height: 54px !important;
             }
 
-            /* Modals -> Airy White Bottom Sheet (Matching Right Reference Screen) */
+            /* Modals -> Airy White Bottom Sheet with iPhone Safe Area Bottom & Dynamic Viewport Height */
             #transactionModal,
             #coupleModal,
             #vendorModal,
@@ -491,6 +549,9 @@
                 border: 1px solid #E7F0F9 !important;
                 border-radius: 30px 30px 0 0 !important;
                 box-shadow: 0 -14px 40px rgba(15, 23, 42, 0.14) !important;
+                max-height: calc(92dvh - env(safe-area-inset-top, 0px)) !important;
+                padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)) !important;
+                -webkit-overflow-scrolling: touch;
             }
 
             #coupleModal {
@@ -511,7 +572,7 @@
                 margin: -6px auto 14px auto;
             }
 
-            /* Modal Inputs & Pill Submit Buttons */
+            /* Modal Inputs & Pill Submit Buttons (16px prevents iOS Safari zoom on focus) */
             #transactionModal input,
             #transactionModal select,
             #coupleModal input,
@@ -522,6 +583,7 @@
                 background: #F8FAFC !important;
                 border: 1px solid #E2E8F0 !important;
                 border-radius: 16px !important;
+                font-size: 16px !important;
             }
 
             #txSubmitBtn,
@@ -541,14 +603,17 @@
                 border-radius: 9999px !important;
             }
 
-            /* Toast Notification — Crisp Airy White Card on Mobile */
+            /* Toast Notification — Crisp Airy White Card on Mobile + iPhone Safe Area Top */
             #toastNotification {
                 background: rgba(255, 255, 255, 0.96) !important;
                 backdrop-filter: blur(14px);
+                -webkit-backdrop-filter: blur(14px);
                 color: #0F172A !important;
                 border: 1px solid #DBEAFE !important;
                 box-shadow: 0 12px 30px rgba(30, 136, 229, 0.16) !important;
                 border-radius: 20px !important;
+                top: calc(env(safe-area-inset-top, 0px) + 0.85rem) !important;
+                right: max(1rem, env(safe-area-inset-right, 0px)) !important;
             }
 
             #toastNotification #toastTitle {
@@ -827,12 +892,12 @@
                 <div class="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
                     <!-- Pemasukan Card -->
                     <div onclick="switchTab('keuangan'); filterTransactions('income');"
-                        class="bg-white p-4 sm:p-5 rounded-2xl border border-emerald-500/20 shadow-luxury cursor-pointer hover:border-emerald-500 transition">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Total
+                        class="bg-white p-3.5 sm:p-5 rounded-2xl border border-emerald-500/20 shadow-luxury cursor-pointer hover:border-emerald-500 transition flex flex-col justify-between">
+                        <div class="flex items-start justify-between gap-2">
+                            <span class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold leading-snug">Total
                                 Pemasukan</span>
                             <div
-                                class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs">
+                                class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs shrink-0">
                                 <i class="fa-solid fa-arrow-trend-up"></i>
                             </div>
                         </div>
@@ -843,12 +908,12 @@
 
                     <!-- Pengeluaran Card -->
                     <div onclick="switchTab('keuangan'); filterTransactions('expense');"
-                        class="bg-white p-4 sm:p-5 rounded-2xl border border-rose-500/20 shadow-luxury cursor-pointer hover:border-rose-500 transition">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Total
+                        class="bg-white p-3.5 sm:p-5 rounded-2xl border border-rose-500/20 shadow-luxury cursor-pointer hover:border-rose-500 transition flex flex-col justify-between">
+                        <div class="flex items-start justify-between gap-2">
+                            <span class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold leading-snug">Total
                                 Pengeluaran</span>
                             <div
-                                class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xs">
+                                class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xs shrink-0">
                                 <i class="fa-solid fa-arrow-trend-down"></i>
                             </div>
                         </div>
@@ -1379,7 +1444,7 @@
     </nav>
 
     <!-- Mobile Floating Quick Action Button -->
-    <div class="lg:hidden fixed bottom-20 right-4 z-40">
+    <div class="mobile-fab-wrap lg:hidden fixed bottom-20 right-4 z-40">
         <button onclick="openTransactionModal('expense')"
             class="mobile-fab-btn w-13 h-13 rounded-full bg-charcoal hover:bg-gold text-gold-light hover:text-white shadow-gold-glow border-2 border-gold/40 flex items-center justify-center text-lg p-3.5 transition transform active:scale-95 shadow-xl"
             aria-label="Tambah Transaksi">
