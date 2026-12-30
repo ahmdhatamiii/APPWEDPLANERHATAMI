@@ -6,8 +6,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#23201E",
-  "theme_color": "#23201E",
+  "background_color": "#F3F8FD",
+  "theme_color": "#F3F8FD",
   "icons": [
     {
       "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192' fill='%2323201E'%3E%3Crect width='192' height='192' rx='48' fill='%2323201E'/%3E%3Ctext x='96' y='128' font-family='serif' font-size='100' font-style='italic' font-weight='bold' fill='%23C5A059' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E",
