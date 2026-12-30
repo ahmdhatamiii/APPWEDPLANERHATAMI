@@ -1,75 +1,83 @@
-# PRD: Wedding Planner & Savings Manager (Hatami & Naning)
+# PRD — Aplikasi Wedding Planner & Keuangan Pernikahan
 
-================================================================================
-ZONA ATAS: SPESIFIKASI KEBUTUHAN PRODUK (BLUEPRINT AWAL)
-================================================================================
+> Dokumen ini disusun otomatis oleh **ZettBOT** (Reverse-PRD) berdasarkan kode eksisting di workspace (`code.gs`, `setup.gs`, `index.html`).
 
-## 1. Nama Projek & Problem Statement
-- **Nama Aplikasi:** Wedding Planner & Savings Manager (Hatami & Naning)
-- **Problem Statement:** Membantu pasangan mengelola seluruh persiapan pernikahan secara terpadu: tabungan bersama, estimasi dan realisasi vendor, checklist seserahan/hantaran, kelengkapan berkas KUA, serta manajemen tamu dengan AI Pax recommendation engine guna menghindari salah estimasi porsi katering.
-- **Visual Aesthetic:** Emerald & Warm Gold (Anti-AI Human Crafted, Font serif aksen, rounded cards, micro-interactions, responsive mobile & desktop).
+---
 
-## 2. Peran Pengguna
-- **Calon Pengantin (Hatami & Naning):** Pengguna penuh (input tabungan bersama, pengeluaran vendor, checklist seserahan, dokumen KUA, daftar tamu).
+## ZONA ATAS: SPESIFIKASI KEBUTUHAN PRODUK (BLUEPRINT SISTEM BERJALAN)
 
-## 3. Arsitektur & Lingkungan Kerja
-- **Arsitektur:** Pure Google Apps Script Web App (HtmlService monolith modular: `code.gs`, `setup.gs`, `index.html`).
-- **Database:** Google Spreadsheet terintegrasi langsung (Tabungan, Vendor, Seserahan, DokumenKUA, TamuUndangan, Pengaturan).
-- **Client Cache:** In-memory caching di frontend untuk perpindahan tab instan (0 detik).
+### 1. Nama Projek & Problem Statement
+- **Nama Aplikasi Saat Ini:** Wedding SuperApp (judul tab browser: `Akad`; beberapa meta HTML, laporan WhatsApp, dan nama spreadsheet default masih memakai `Aurelia`)
+- **Masalah yang Diselesaikan:** Membantu calon pengantin merencanakan pernikahan secara terpusat—mulai dari pencatatan kas tabungan & pengeluaran pernikahan, manajemen vendor beserta cicilan/DP, checklist persiapan bertahap (timeline), hingga kelengkapan berkas KUA.
 
-## 4. Modul & Alur Kerja Aplikasi (User Flow Sesuai Diagram)
-1. **Tabungan Bersama:**
-   - Ringkasan: Hatami, Naning, Bersama, Total Pengeluaran, Sisa Saldo.
-   - Catat transaksi: Pemasukan / Pengeluaran (Pilih Kontributor: Hatami, Naning, Bersama).
-   - Pengeluaran terintegrasi: Jika kategori bayar vendor, auto-lunas status vendor terkait.
-2. **Wedding Planner (Vendor & Acara):**
-   - Kategori acara: Lamaran & Wedding (Akad & Resepsi).
-   - Estimasi biaya vendor (tanpa memotong saldo kas s/d dibayarkan).
-   - Filter cepat tahapan & status: Belum / DP / Lunas.
-   - Tombol Bayar / Update per vendor untuk pelunasan via kas tabungan.
-3. **Seserahan & Hantaran:**
-   - Rekap nilai seserahan, barang terbeli & wishlist belanja.
-   - Tambah item + estimasi harga + link marketplace (Shopee / TikTok Shop / Tokopedia).
-   - Toggle 1-klik: Wishlist <-> Sudah Dibeli.
-4. **Dokumen KUA:**
-   - Progress bar kelengkapan berkas: Pria vs Wanita.
-   - Daftar checklist standar: KTP, KK, Ijazah, Surat Sehat, Imunisasi TT, Numpang Nikah + Opsi syarat custom.
-   - 1-klik centang selesai per calon pengantin.
-5. **Tamu & AI Pax Engine:**
-   - Input tamu: Nama, No HP, Kategori Relasi (Keluarga, Teman, Kolega, VIP), Jenis Undangan (Fisik/Digital).
-   - Status RSVP: Belum / Terkirim / Hadir / Batal.
-   - AI Pax Recommendation Engine: Estimasi kehadiran x 2 pax + safety margin 15% untuk kalkulasi porsi katering aman.
+### 2. Peran Pengguna
+- **Calon Pengantin (Pasangan):** Mengatur profil pasangan, tanggal hari-H, target budget, mencatat pemasukan/pengeluaran, mengelola vendor & pembayaran DP/cicilan, mencentang checklist persiapan, dan melengkapi berkas KUA.
 
-## 5. Desain Basis Data (Google Sheets - Bebas Underscore)
-- `Tabungan`: `[ID, Tanggal, Tipe, Kontributor, Nominal, Keterangan, IDVendor]`
-- `Vendor`: `[ID, Acara, Kategori, NamaVendor, EstimasiBiaya, RealisasiBiaya, StatusBayar, Catatan]`
-- `Seserahan`: `[ID, NamaBarang, Kategori, EstimasiHarga, RealisasiHarga, StatusBeli, LinkToko, Catatan]`
-- `DokumenKUA`: `[ID, NamaDokumen, Pihak, StatusSelesai, Wajib, Catatan]`
-- `TamuUndangan`: `[ID, NamaTamu, NoHP, KategoriRelasi, TipeUndangan, StatusRSVP, JumlahPax, Catatan]`
-- Urutan Kolom: 0-indexed column mapping constant (`COL.*`).
+### 3. Arsitektur & Lingkungan Kerja
+- **Platform:** Google Apps Script (GAS) Web App + Google Sheets sebagai database.
+- **Pola Arsitektur:** Monolith 3 berkas utama:
+  - `code.gs`: Backend controller (`doGet`, `doPost`, `handleApiRequest`, akses spreadsheet aman, CRUD API, generator ID sekuensial dengan `LockService`).
+  - `setup.gs`: Inisialisasi sheet & header kolom secara idempoten (`setupDatabase`, `ensureSheetWithHeaders`).
+  - `index.html`: Antarmuka Single-Page Application responsif (Tailwind CSS CDN, Cormorant Garamond & Plus Jakarta Sans, Font Awesome, state lokal + fallback `localStorage` offline).
 
-## 6. Aturan Validasi & Logika Bisnis
-- ID Generator otomatis di backend: `TBG-YYYYMM-XXX`, `VND-YYYYMM-XXX`, `SSR-YYYYMM-XXX`, `KUA-YYYYMM-XXX`, `TMU-YYYYMM-XXX`.
-- Idempoten safe migration via `setup.gs`.
-- Kolom sheet aman dari pergeseran format, LockService aktif pada penambahan transaksi.
+### 4. Alur Kerja Aplikasi
+1. Pengguna membuka Web App (`doGet` memuat `index.html`).
+2. Frontend menjalankan `initApp()`, memanggil `getInitialData()` dari `code.gs` (yang otomatis menjalankan `setupDatabase()` jika belum ada sheet).
+3. Data dimuat ke `appState` (dengan dukungan cache `localStorage`: `aurelia_offline_state` dan `aurelia_kua_docs`).
+4. Pengguna menavigasi 5 tab utama (`dashboard`, `keuangan`, `vendor`, `checklist`, `berkas`) melalui sidebar desktop atau bottom navigation mobile.
+5. Setiap aksi tambah/ubah/hapus memanggil endpoint backend (`apiSimpanTransaksi`, `apiHapusTransaksi`, `apiSimpanChecklist`, `apiToggleChecklist`, `apiHapusChecklist`, `apiSimpanPengaturan`, `apiSimpanVendor`, `apiHapusVendor`, `apiBayarVendor`, `apiSaveKuaDocs`).
 
-## 7. Kriteria Pengujian (Checklist)
-- [ ] Ringkasan Tabungan Bersama menghitung saldo masuk dan keluar secara akurat.
-- [ ] Pembayaran vendor auto-sinkron ke tabel vendor dan kas tabungan.
-- [ ] Checklist seserahan dan KUA realtime update toggle status.
-- [ ] AI Pax kalkulasi porsi katering sesuai formula margin 15%.
-- [ ] Tampilan rapi, responsif mobile (smartphone) & laptop (desktop).
+### 5. Desain Basis Data (Google Sheets & PropertiesService)
+1. **Sheet `Pengaturan`**
+   - Kolom: `Key`, `Value`
+   - Key aktif: `coupleName`, `weddingDate`, `targetBudget`
+2. **Sheet `Transaksi`**
+   - Kolom (`COL_TX`): `ID` (0), `Tipe` (1), `Judul` (2), `Nominal` (3), `Kategori` (4), `Status` (5), `Tanggal` (6), `Catatan` (7)
+   - Prefix ID: `TX-YYYYMM-XXX`
+3. **Sheet `Checklist`**
+   - Kolom (`COL_CK`): `ID` (0), `Judul` (1), `Timeline` (2), `Selesai` (3)
+   - Prefix ID: `CK-YYYYMM-XXX`
+4. **Sheet `Vendor`**
+   - Kolom (`COL_VND`): `ID` (0), `Nama` (1), `Kategori` (2), `Kontak` (3), `Estimasi_Biaya` (4), `Terbayar` (5), `Status` (6), `Catatan` (7)
+   - Prefix ID: `VND-YYYYMM-XXX`
+5. **PropertiesService (`ScriptProperties`)**
+   - `SPREADSHEET_ID`: Menyimpan ID spreadsheet otomatis jika project standalone.
+   - `KUA_DOCS`: Menyimpan JSON status checklist berkas KUA (`apiSaveKuaDocs`).
 
-================================================================================
-ZONA BAWAH: MASTER CONTEXT & LOGIKA SISTEM TERKINI (LIVING CONTEXT)
-================================================================================
-- **Platform:** Google Apps Script Web App (HtmlService monolith).
-- **Status Berkas:**
-  - `setup.gs`: Inisialisasi Google Sheets idempoten & safe migration tanpa underscore (`Tabungan`, `Vendor`, `Seserahan`, `DokumenKUA`, `TamuUndangan`).
-  - `code.gs`: Controller backend, LockService, generator ID sekuensial (`TBG-`, `VND-`, `SSR-`, `KUA-`, `TMU-`), index-based column mapping, serta router pembayaran otomatis.
-  - `index.html`: UI responsif tema Emerald & Warm Gold, antarmuka mobile-dock & desktop-nav, modal form interaktif, in-memory client cache untuk transisi tab 0-detik.
-- **Logika Terpasang:**
-  1. Auto-potong kas dan sinkronisasi status vendor saat mencatat transaksi pengeluaran.
-  2. Toggle 1-klik status seserahan (Wishlist vs Sudah Dibeli) & checklist berkas KUA (Pria & Wanita).
-  3. AI Pax Recommendation Engine: `Basis Hadir + Margin 15%` untuk estimasi porsi katering.
+### 6. Aturan Validasi & Logika Khusus
+- **Anti-Tabrakan ID:** `generateNextId(sheetName, prefix)` menggunakan `LockService.getScriptLock()` dan memindai angka terbesar (`maxNum + 1`) pada periode `yyyyMM`.
+- **Otomatisasi Bayar Vendor:** `apiBayarVendor` memperbarui kolom `Terbayar` & `Status` (`Lunas`, `DP / Dicicil`, `Belum Bayar`) pada sheet `Vendor`, sekaligus otomatis mencatat transaksi pengeluaran baru ke sheet `Transaksi`.
+- **Fallback Offline:** Saat berjalan di luar runtime `google.script.run` atau gagal koneksi, frontend menyimpan state ke `localStorage`.
 
+### 7. Rencana Antarmuka (Komponen Eksisting)
+- **Navigasi Desktop:** Sidebar kiri tetap (`lg:w-72`) berisi Brand Header, Kartu Profil Pasangan & Countdown, dan 5 menu tab.
+- **Navigasi Mobile:** Sticky top header (profil pasangan, countdown, tombol salin laporan & target) + bottom navigation bar + tombol aksi cepat mengambang.
+- **5 Halaman/Tab:** `dashboard`, `keuangan`, `vendor`, `checklist`, `berkas` (Berkas KUA), ditambah modal transaksi, modal vendor, modal pembayaran vendor, dan modal pengaturan pasangan.
+
+### 8. Kriteria Pengujian
+- Aplikasi terbuka tanpa error konsol di Desktop & Mobile.
+- CRUD Transaksi, Vendor, Checklist, Pengaturan Pasangan, dan Berkas KUA tersinkron dengan Google Sheets / ScriptProperties.
+- Fitur salin laporan keuangan dan checklist KUA ke WhatsApp berjalan normal.
+
+---
+
+## ZONA BAWAH: MASTER CONTEXT & LOGIKA SISTEM TERKINI (LIVING CONTEXT)
+
+### Status Arsitektur & Lingkungan Aktif
+- **Lingkungan:** Google Apps Script Web App (`code.gs`, `setup.gs`, `index.html`) — pengelolaan file lokal (tanpa auto-push Clasp sesuai instruksi pengguna).
+- **Status ZettBOT:** Aktif (Jalur B — Projek Eksisting).
+
+### Skema Kolom Database Terkini
+- `COL_TX = { ID: 0, TIPE: 1, JUDUL: 2, NOMINAL: 3, KATEGORI: 4, STATUS: 5, TANGGAL: 6, CATATAN: 7 }`
+- `COL_CK = { ID: 0, JUDUL: 1, TIMELINE: 2, SELESAI: 3 }`
+- `COL_VND = { ID: 0, NAMA: 1, KATEGORI: 2, KONTAK: 3, ESTIMASI: 4, TERBAYAR: 5, STATUS: 6, CATATAN: 7 }`
+- *Catatan Audit Minor:* Header kolom 5 pada sheet `Vendor` di `setup.gs` menggunakan `Estimasi_Biaya` (mengandung `_`). Untuk kolom baru ke depan wajib hindari underscore sesuai standar ZettBOT, namun kolom lama dipertahankan agar data tidak bergeser.
+
+### Logika Bisnis & Formula Hitung Berlaku
+- Status Vendor dihitung otomatis dari rasio `paidAmount` terhadap `contractAmount`: `Lunas` jika `paid >= contract && contract > 0`, `DP / Dicicil` jika `paid > 0`, selain itu `Belum Bayar`.
+- Saldo Kas = Total Pemasukan (`income`) - Total Pengeluaran (`expense`).
+
+### Log Pembaruan Resmi
+- **2026-11-25:** Mengubah judul Brand Header sidebar desktop pada `index.html` dari `Aurelia & Co.` + subjudul `Wedding SuperApp` (dengan monogram `A`) menjadi judul tunggal `Wedding SuperApp` (dengan monogram `W`).
+- **2026-11-25:** Mengubah judul tab browser menjadi `Akad` pada `code.gs` (`doGet().setTitle("Akad")`) dan `index.html` (`<title>Akad</title>`).
+- **2026-11-25:** Memperbaiki bug penyimpanan Vendor ke Google Sheets (`saveVendor` di `index.html` memakai prefix sementara `'vnd-'` + validasi error backend; `apiSimpanVendor` di `code.gs` mengecek `sheet.getLastRow() > 1` sebelum `getRange` dan memakai `generateNextIdUnlocked_` agar `LockService` tetap terkunci hingga `appendRow` selesai).

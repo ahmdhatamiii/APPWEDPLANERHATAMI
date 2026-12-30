@@ -16,4 +16,3 @@ PERINTAH CEPAT:
 - Untuk nonaktifkan ZettBOT, cukup hapus file ZettBOT.md ini dari folder projek.
 
 (c) Zettbos. All Rights Reserved.
-

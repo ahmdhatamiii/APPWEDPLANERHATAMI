@@ -12,7 +12,7 @@ function doGet(e) {
     return handleApiRequest(e.parameter.action, e.parameter.params);
   }
   return HtmlService.createHtmlOutputFromFile("index")
-    .setTitle("Aurelia — Aplikasi Wedding Planner & Keuangan Pernikahan")
+    .setTitle("Akad")
     .addMetaTag("viewport", "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover")
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
@@ -203,6 +203,34 @@ function apiSaveKuaDocs(docs) {
 }
 
 /**
+ * Generator ID Sekuensial Anti-Tabrakan (Versi internal tanpa mengambil lock ulang)
+ */
+function generateNextIdUnlocked_(ss, sheetName, prefix) {
+  if (!ss) return prefix + "-" + Date.now();
+  var sheet = ss.getSheetByName(sheetName);
+  var now = new Date();
+  var yearMonth = Utilities.formatDate(now, Session.getScriptTimeZone() || "GMT+7", "yyyyMM");
+  var targetPrefix = prefix + "-" + yearMonth + "-";
+
+  var maxNum = 0;
+  if (sheet && sheet.getLastRow() > 1) {
+    var ids = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getValues();
+    for (var i = 0; i < ids.length; i++) {
+      var strId = String(ids[i][0]);
+      if (strId.indexOf(targetPrefix) === 0) {
+        var numPart = parseInt(strId.replace(targetPrefix, ""), 10);
+        if (!isNaN(numPart) && numPart > maxNum) {
+          maxNum = numPart;
+        }
+      }
+    }
+  }
+  var nextNum = maxNum + 1;
+  var padded = ("000" + nextNum).slice(-3);
+  return targetPrefix + padded;
+}
+
+/**
  * Generator ID Sekuensial Anti-Tabrakan
  */
 function generateNextId(sheetName, prefix) {
@@ -210,28 +238,7 @@ function generateNextId(sheetName, prefix) {
   lock.waitLock(10000);
   try {
     var ss = getActiveSpreadsheetSafe();
-    if (!ss) return prefix + "-" + Date.now();
-    var sheet = ss.getSheetByName(sheetName);
-    var now = new Date();
-    var yearMonth = Utilities.formatDate(now, Session.getScriptTimeZone() || "GMT+7", "yyyyMM");
-    var targetPrefix = prefix + "-" + yearMonth + "-";
-    
-    var maxNum = 0;
-    if (sheet && sheet.getLastRow() > 1) {
-      var ids = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getValues();
-      for (var i = 0; i < ids.length; i++) {
-        var strId = String(ids[i][0]);
-        if (strId.indexOf(targetPrefix) === 0) {
-          var numPart = parseInt(strId.replace(targetPrefix, ""), 10);
-          if (!isNaN(numPart) && numPart > maxNum) {
-            maxNum = numPart;
-          }
-        }
-      }
-    }
-    var nextNum = maxNum + 1;
-    var padded = ("000" + nextNum).slice(-3);
-    return targetPrefix + padded;
+    return generateNextIdUnlocked_(ss, sheetName, prefix);
   } finally {
     lock.releaseLock();
   }
@@ -442,33 +449,44 @@ function apiSimpanVendor(data) {
       setupDatabase();
       sheet = ss.getSheetByName("Vendor");
     }
+    if (!sheet) return { success: false, message: "Sheet Vendor tidak ditemukan." };
 
-    var isEdit = data.id && String(data.id).indexOf("VND-") === 0;
-    var id = isEdit ? data.id : generateNextId("Vendor", "VND");
-    var contract = Number(data.contractAmount) || 0;
-    var paid = Number(data.paidAmount) || 0;
+    var hasPermanentId = Boolean(data && data.id && String(data.id).indexOf("VND-") === 0);
+    var contract = Number(data && data.contractAmount) || 0;
+    var paid = Number(data && data.paidAmount) || 0;
     var status = paid >= contract && contract > 0 ? "Lunas" : (paid > 0 ? "DP / Dicicil" : "Belum Bayar");
 
-    var rowData = [
-      id,
-      data.name || "Vendor",
-      data.category || "Lainnya",
-      data.contact || "",
-      contract,
-      paid,
-      status,
-      data.notes || ""
-    ];
-
-    if (isEdit) {
+    if (hasPermanentId && sheet.getLastRow() > 1) {
       var rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getValues();
       for (var i = 0; i < rows.length; i++) {
-        if (String(rows[i][0]) === String(id)) {
-          sheet.getRange(i + 2, 1, 1, rowData.length).setValues([rowData]);
-          return { success: true, message: "Vendor diperbarui!", id: id, status: status };
+        if (String(rows[i][0]) === String(data.id)) {
+          var updatedRow = [
+            String(data.id),
+            (data && data.name) || "Vendor",
+            (data && data.category) || "Lainnya",
+            (data && data.contact) || "",
+            contract,
+            paid,
+            status,
+            (data && data.notes) || ""
+          ];
+          sheet.getRange(i + 2, 1, 1, updatedRow.length).setValues([updatedRow]);
+          return { success: true, message: "Vendor diperbarui!", id: String(data.id), status: status };
         }
       }
     }
+
+    var id = hasPermanentId ? String(data.id) : generateNextIdUnlocked_(ss, "Vendor", "VND");
+    var rowData = [
+      id,
+      (data && data.name) || "Vendor",
+      (data && data.category) || "Lainnya",
+      (data && data.contact) || "",
+      contract,
+      paid,
+      status,
+      (data && data.notes) || ""
+    ];
 
     sheet.appendRow(rowData);
     return { success: true, message: "Vendor berhasil ditambahkan!", id: id, status: status };
@@ -587,3 +605,4 @@ function apiBayarVendor(data) {
     lock.releaseLock();
   }
 }
+

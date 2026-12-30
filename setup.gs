@@ -62,3 +62,4 @@ function ensureSheetWithHeaders(ss, sheetName, headers, dummyRows) {
     }
   }
 }
+
