@@ -8,7 +8,7 @@
     <title>Akad</title>
 
     <!-- PWA Fullstack Meta Tags -->
-    <meta name="theme-color" content="#23201E">
+    <meta name="theme-color" content="#F3F8FD">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Aurelia">
@@ -143,6 +143,422 @@
         .animate-fade {
             animation: fadeIn 0.25s ease-out forwards;
         }
+
+        /* ==============================================================
+           MOBILE-ONLY REDESIGN (< 1024px) — AIRY SKY-BLUE APP THEME
+           Desktop (>= 1024px) tetap 100% menggunakan tampilan original
+           ============================================================== */
+        @media (max-width: 1023px) {
+            body {
+                background-color: #F3F8FD !important;
+                background-image:
+                    radial-gradient(circle at 50% -6%, rgba(86, 193, 255, 0.24) 0%, rgba(243, 248, 253, 0) 48%),
+                    radial-gradient(circle at 92% 18%, rgba(125, 211, 252, 0.16) 0%, rgba(243, 248, 253, 0) 36%);
+                background-attachment: fixed;
+                color: #0F172A !important;
+                font-family: 'Plus Jakarta Sans', sans-serif !important;
+            }
+
+            /* Switch serif headings to crisp geometric sans on mobile */
+            .font-serif {
+                font-family: 'Plus Jakarta Sans', sans-serif !important;
+                letter-spacing: -0.025em;
+            }
+
+            /* Mobile Sticky Top Header — Airy Frosted Glass */
+            header.mobile-app-header {
+                background: rgba(243, 248, 253, 0.86) !important;
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+                color: #0F172A !important;
+                border-bottom: 1px solid rgba(219, 234, 254, 0.8) !important;
+                box-shadow: 0 4px 20px rgba(30, 136, 229, 0.05) !important;
+            }
+
+            /* Mobile Reminder / Countdown Card */
+            .mobile-reminder-card {
+                background: linear-gradient(135deg, #E2F2FE 0%, #F1F8FF 58%, #E7F4FE 100%);
+                border: 1px solid rgba(255, 255, 255, 0.92);
+                border-radius: 22px;
+                box-shadow: 0 8px 24px rgba(30, 136, 229, 0.08);
+            }
+
+            .mobile-countdown-pill {
+                background: rgba(255, 255, 255, 0.92);
+                border: 1px solid rgba(191, 219, 254, 0.85);
+                box-shadow: 0 3px 10px rgba(30, 136, 229, 0.08);
+                color: #0F172A;
+            }
+
+            /* Signature Sky-Blue Gradient Hero Cards (Dashboard, Vendor, Berkas KUA) */
+            #view-dashboard > div:first-of-type.bg-gradient-to-br,
+            #view-vendor > div:first-of-type.bg-gradient-to-br,
+            #view-berkas > div:first-of-type.bg-gradient-to-br,
+            .mobile-hero-blue {
+                background: linear-gradient(135deg, #56C1FF 0%, #2697E8 52%, #197BD2 100%) !important;
+                border: 1px solid rgba(255, 255, 255, 0.35) !important;
+                border-radius: 26px !important;
+                box-shadow: 0 16px 34px rgba(30, 136, 229, 0.28) !important;
+                color: #FFFFFF !important;
+            }
+
+            /* Soft glow orb inside hero cards */
+            .mobile-hero-blue .bg-gold\/15 {
+                background: rgba(255, 255, 255, 0.22) !important;
+            }
+
+            /* Glass pill badges inside hero cards */
+            .mobile-hero-blue .bg-gold\/20 {
+                background: rgba(255, 255, 255, 0.22) !important;
+                border-color: rgba(255, 255, 255, 0.35) !important;
+                color: #FFFFFF !important;
+            }
+
+            /* Crisp readable secondary texts inside blue hero cards */
+            .mobile-hero-blue .text-stone-300,
+            .mobile-hero-blue .text-stone-400 {
+                color: rgba(255, 255, 255, 0.86) !important;
+            }
+
+            .mobile-hero-blue .text-gold-light {
+                color: #FFFFFF !important;
+            }
+
+            .mobile-hero-blue .border-white\/10 {
+                border-color: rgba(255, 255, 255, 0.22) !important;
+            }
+
+            .mobile-hero-blue .bg-white\/5 {
+                background: rgba(255, 255, 255, 0.16) !important;
+                border-color: rgba(255, 255, 255, 0.26) !important;
+                border-radius: 18px !important;
+                backdrop-filter: blur(8px);
+            }
+
+            .mobile-hero-blue .bg-white\/10 {
+                background: rgba(255, 255, 255, 0.24) !important;
+            }
+
+            .mobile-hero-blue .text-emerald-400,
+            .mobile-hero-blue .text-emerald-300\/80 {
+                color: #D1FAE5 !important;
+            }
+
+            .mobile-hero-blue .text-rose-400,
+            .mobile-hero-blue .text-rose-300 {
+                color: #FFE4E6 !important;
+            }
+
+            /* Hero CTA Buttons -> Clean Pill Style like Reference "Apply ↗" */
+            #view-dashboard .mobile-hero-blue button[onclick*="openTransactionModal('income')"] {
+                background: #FFFFFF !important;
+                color: #1677CC !important;
+                border-radius: 9999px !important;
+                box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12) !important;
+                font-weight: 700 !important;
+            }
+
+            #view-dashboard .mobile-hero-blue button[onclick*="openTransactionModal('expense')"] {
+                background: rgba(255, 255, 255, 0.22) !important;
+                color: #FFFFFF !important;
+                border: 1px solid rgba(255, 255, 255, 0.42) !important;
+                border-radius: 9999px !important;
+                backdrop-filter: blur(10px);
+                box-shadow: none !important;
+                font-weight: 700 !important;
+            }
+
+            #view-vendor .mobile-hero-blue button[onclick*="openVendorModal"],
+            #view-berkas .mobile-hero-blue button[onclick*="copyKuaDocsWhatsApp"] {
+                background: #FFFFFF !important;
+                color: #1677CC !important;
+                border-radius: 9999px !important;
+                box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12) !important;
+                font-weight: 700 !important;
+            }
+
+            /* Hero Progress Bars */
+            #dashIncomeBar,
+            #kuaProgressBar {
+                background: #FFFFFF !important;
+            }
+
+            #dashExpenseBar {
+                background: #FDE68A !important;
+            }
+
+            #vendorOverallProgressBar {
+                background: linear-gradient(90deg, #FFFFFF 0%, #BAE6FD 60%, #A7F3D0 100%) !important;
+            }
+
+            /* Clean Elevated White Surface Cards */
+            main .bg-white {
+                background-color: #FFFFFF !important;
+                border-color: #E7F0F9 !important;
+                box-shadow: 0 8px 26px rgba(15, 23, 42, 0.04) !important;
+            }
+
+            main .rounded-3xl {
+                border-radius: 24px !important;
+            }
+
+            main .rounded-2xl {
+                border-radius: 20px !important;
+            }
+
+            /* Remap Warm Gold / Champagne / Ivory accents to Cool Sky-Blue Palette */
+            .text-charcoal {
+                color: #0F172A !important;
+            }
+
+            .text-gold-dark,
+            .text-gold {
+                color: #1E88E5 !important;
+            }
+
+            .bg-champagne,
+            .bg-champagne\/60,
+            .bg-champagne\/70 {
+                background-color: #EAF5FF !important;
+            }
+
+            .bg-ivory,
+            .bg-ivory\/70,
+            .bg-ivory\/50 {
+                background-color: #F6FAFE !important;
+            }
+
+            .bg-gold {
+                background: linear-gradient(135deg, #4AB8FF 0%, #1E88E5 100%) !important;
+                color: #FFFFFF !important;
+            }
+
+            .border-gold\/20,
+            .border-gold\/25,
+            .border-gold\/30,
+            .border-gold\/40 {
+                border-color: #DCEBFB !important;
+            }
+
+            .border-stone-200,
+            .border-stone-200\/80,
+            .border-stone-200\/90,
+            .border-stone-100 {
+                border-color: #EDF3F9 !important;
+            }
+
+            .text-stone-400 {
+                color: #94A3B8 !important;
+            }
+
+            .text-stone-500,
+            .text-stone-600 {
+                color: #64748B !important;
+            }
+
+            /* Search Bars & Form Inputs — Clean White Pill Cards */
+            main input[type="text"],
+            main input[type="number"],
+            main input[type="date"],
+            main input[type="tel"],
+            main select {
+                background-color: #FFFFFF !important;
+                border: 1px solid #E2ECF6 !important;
+                border-radius: 16px !important;
+                box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+                color: #0F172A !important;
+            }
+
+            main input:focus,
+            main select:focus {
+                border-color: #38BDF8 !important;
+                box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16) !important;
+            }
+
+            /* Filter Pills — Exact Reference Style ("See All" Active Blue, Inactive Soft Cool Gray) */
+            .tx-filter,
+            .vnd-filter,
+            .kua-filter {
+                border-radius: 9999px !important;
+                padding: 0.55rem 1.05rem !important;
+                font-weight: 600 !important;
+                border: 1px solid transparent !important;
+            }
+
+            .tx-filter.bg-white,
+            .vnd-filter.bg-white,
+            .kua-filter.bg-white {
+                background-color: #EDF3F8 !important;
+                color: #475569 !important;
+                box-shadow: none !important;
+            }
+
+            .tx-filter.bg-charcoal,
+            .vnd-filter.bg-charcoal,
+            .kua-filter.bg-charcoal {
+                background: linear-gradient(135deg, #4AB8FF 0%, #1E88E5 100%) !important;
+                color: #FFFFFF !important;
+                box-shadow: 0 6px 16px rgba(30, 136, 229, 0.28) !important;
+            }
+
+            /* Ledger & Checklist Primary Buttons */
+            #view-keuangan button[onclick*="openTransactionModal('income')"] {
+                background: linear-gradient(135deg, #34D399 0%, #059669 100%) !important;
+                border-radius: 9999px !important;
+                box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25) !important;
+            }
+
+            #view-keuangan button[onclick*="openTransactionModal('expense')"] {
+                background: linear-gradient(135deg, #FB7185 0%, #E11D48 100%) !important;
+                border-radius: 9999px !important;
+                box-shadow: 0 6px 16px rgba(225, 29, 72, 0.22) !important;
+            }
+
+            #view-checklist button[type="submit"] {
+                background: linear-gradient(135deg, #4AB8FF 0%, #1E88E5 100%) !important;
+                border-radius: 9999px !important;
+                box-shadow: 0 6px 16px rgba(30, 136, 229, 0.28) !important;
+            }
+
+            #view-checklist #checklistBarBig {
+                background: linear-gradient(90deg, #4AB8FF 0%, #1E88E5 100%) !important;
+            }
+
+            #view-vendor button[onclick*="openVendorPayModal"] {
+                background: linear-gradient(135deg, #4AB8FF 0%, #1E88E5 100%) !important;
+                border-radius: 9999px !important;
+                box-shadow: 0 6px 16px rgba(30, 136, 229, 0.26) !important;
+            }
+
+            /* Checkboxes Sky-Blue Accent */
+            input[type="checkbox"].accent-gold {
+                accent-color: #1E88E5 !important;
+            }
+
+            /* Mobile Bottom Navigation Bar — Frosted White Glass with Sky-Blue Active Pill */
+            nav.mobile-bottom-nav {
+                background: rgba(255, 255, 255, 0.94) !important;
+                backdrop-filter: blur(22px);
+                -webkit-backdrop-filter: blur(22px);
+                border-top: 1px solid rgba(224, 242, 254, 0.95) !important;
+                border-radius: 26px 26px 0 0;
+                box-shadow: 0 -10px 32px rgba(30, 136, 229, 0.09) !important;
+                padding-top: 0.45rem !important;
+                padding-bottom: max(0.55rem, env(safe-area-inset-bottom)) !important;
+            }
+
+            nav.mobile-bottom-nav button {
+                border-radius: 16px !important;
+                transition: all 0.2s ease !important;
+            }
+
+            nav.mobile-bottom-nav button.text-gold-dark {
+                color: #1E88E5 !important;
+                background: #EAF5FF !important;
+            }
+
+            nav.mobile-bottom-nav button.text-stone-400 {
+                color: #94A3B8 !important;
+            }
+
+            /* Mobile Floating Quick Action Button — Signature Glowing Sky-Blue Orb */
+            .mobile-fab-btn {
+                background: linear-gradient(135deg, #56C1FF 0%, #1E88E5 100%) !important;
+                color: #FFFFFF !important;
+                border: 3px solid rgba(255, 255, 255, 0.9) !important;
+                box-shadow:
+                    0 10px 26px rgba(30, 136, 229, 0.42),
+                    0 0 0 6px rgba(86, 193, 255, 0.22) !important;
+                width: 54px !important;
+                height: 54px !important;
+            }
+
+            /* Modals -> Airy White Bottom Sheet (Matching Right Reference Screen) */
+            #transactionModal,
+            #coupleModal,
+            #vendorModal,
+            #vendorPayModal {
+                background: rgba(15, 23, 42, 0.36) !important;
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+            }
+
+            #transactionModal > div,
+            #coupleModal > div,
+            #vendorModal > div,
+            #vendorPayModal > div {
+                background: #FFFFFF !important;
+                border: 1px solid #E7F0F9 !important;
+                border-radius: 30px 30px 0 0 !important;
+                box-shadow: 0 -14px 40px rgba(15, 23, 42, 0.14) !important;
+            }
+
+            #coupleModal {
+                align-items: flex-end !important;
+                padding: 0 !important;
+            }
+
+            #transactionModal > div::before,
+            #coupleModal > div::before,
+            #vendorModal > div::before,
+            #vendorPayModal > div::before {
+                content: '';
+                display: block;
+                width: 42px;
+                height: 4px;
+                border-radius: 9999px;
+                background: #CBD5E1;
+                margin: -6px auto 14px auto;
+            }
+
+            /* Modal Inputs & Pill Submit Buttons */
+            #transactionModal input,
+            #transactionModal select,
+            #coupleModal input,
+            #vendorModal input,
+            #vendorModal select,
+            #vendorPayModal input,
+            #vendorPayModal select {
+                background: #F8FAFC !important;
+                border: 1px solid #E2E8F0 !important;
+                border-radius: 16px !important;
+            }
+
+            #txSubmitBtn,
+            #vendorSubmitBtn,
+            #payModalSubmitBtn,
+            #coupleModal button[type="submit"] {
+                background: linear-gradient(135deg, #4AB8FF 0%, #1E88E5 100%) !important;
+                color: #FFFFFF !important;
+                border-radius: 9999px !important;
+                box-shadow: 0 8px 22px rgba(30, 136, 229, 0.32) !important;
+            }
+
+            #transactionModal button[onclick*="closeTransactionModal"],
+            #coupleModal button[onclick*="closeCoupleModal"],
+            #vendorModal button[onclick*="closeVendorModal"],
+            #vendorPayModal button[onclick*="closeVendorPayModal"] {
+                border-radius: 9999px !important;
+            }
+
+            /* Toast Notification — Crisp Airy White Card on Mobile */
+            #toastNotification {
+                background: rgba(255, 255, 255, 0.96) !important;
+                backdrop-filter: blur(14px);
+                color: #0F172A !important;
+                border: 1px solid #DBEAFE !important;
+                box-shadow: 0 12px 30px rgba(30, 136, 229, 0.16) !important;
+                border-radius: 20px !important;
+            }
+
+            #toastNotification #toastTitle {
+                color: #1E88E5 !important;
+            }
+
+            #toastNotification #toastMessage {
+                color: #475569 !important;
+            }
+        }
     </style>
 </head>
 
@@ -247,23 +663,25 @@
     <!-- ==========================================
          MOBILE STICKY APP HEADER (Visible on HP/Tablet < lg)
          ========================================== -->
-    <header class="lg:hidden sticky top-0 z-30 bg-charcoal text-white px-4 py-3.5 shadow-md border-b border-gold/25">
+    <header class="mobile-app-header lg:hidden sticky top-0 z-30 px-4 py-3.5">
         <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3">
+            <div onclick="openCoupleModal()" class="flex items-center gap-3 cursor-pointer">
                 <div
-                    class="w-9 h-9 rounded-xl bg-gold text-white flex items-center justify-center font-serif text-lg italic font-bold shadow">
-                    A
+                    class="w-11 h-11 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center text-base font-bold shadow-md ring-2 ring-white shrink-0">
+                    <span>A</span>
                 </div>
                 <div>
-                    <div class="flex items-center gap-2">
-                        <h1 id="mobileCoupleName" class="font-serif text-lg font-semibold leading-none text-white">Calon
+                    <div class="flex items-center gap-1 text-[11px] text-slate-500 font-medium leading-none">
+                        <span>Pasangan Pengantin</span>
+                        <i class="fa-solid fa-chevron-down text-[9px] text-slate-400"></i>
+                    </div>
+                    <div class="flex items-center gap-1.5 mt-1">
+                        <h1 id="mobileCoupleName" class="text-[15px] font-bold leading-none text-slate-900">Calon
                             Pengantin
                         </h1>
-                        <button onclick="openCoupleModal()" class="text-gold-light text-xs" aria-label="Edit Profil">
-                            <i class="fa-solid fa-pen"></i>
-                        </button>
+                        <i class="fa-solid fa-circle-check text-[#2596E8] text-xs" aria-label="Edit Profil"></i>
                     </div>
-                    <p id="mobileCountdownText" class="text-[11px] text-gold-light mt-0.5">Tanggal Belum Ditentukan • -
+                    <p id="mobileCountdownText" class="text-[11px] text-slate-500 mt-0.5 hidden">Tanggal Belum Ditentukan • -
                     </p>
                 </div>
             </div>
@@ -271,14 +689,15 @@
             <!-- Quick Action Buttons on Mobile Top Right -->
             <div class="flex items-center gap-2">
                 <button onclick="copyFinancialReport()"
-                    class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-gold-light flex items-center justify-center text-sm transition"
+                    class="relative w-10 h-10 rounded-full bg-white text-slate-700 border border-sky-100 shadow-sm flex items-center justify-center text-sm transition active:scale-95"
                     title="Salin Laporan">
                     <i class="fa-solid fa-share-nodes"></i>
+                    <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white"></span>
                 </button>
                 <button onclick="openCoupleModal()"
-                    class="px-3 py-1.5 rounded-xl bg-gold/20 border border-gold/40 text-gold-light text-xs font-semibold flex items-center gap-1.5">
-                    <i class="fa-solid fa-Sliders"></i>
-                    <span>Target</span>
+                    class="w-10 h-10 rounded-full bg-white text-[#1E88E5] border border-sky-100 shadow-sm flex items-center justify-center text-sm transition active:scale-95"
+                    title="Atur Target">
+                    <i class="fa-solid fa-sliders"></i>
                 </button>
             </div>
         </div>
@@ -318,11 +737,31 @@
             <!-- ==========================================
                  TAB 1: DASHBOARD RINGKASAN (HOME)
                  ========================================== -->
-            <section id="view-dashboard" class="tab-view space-y-6 animate-fade">
+            <section id="view-dashboard" class="tab-view space-y-5 lg:space-y-6 animate-fade">
+
+                <!-- Mobile-Only Soft Blue Reminder / Countdown Card (Inspired by Reference) -->
+                <div onclick="openCoupleModal()"
+                    class="lg:hidden mobile-reminder-card p-3.5 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] transition">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div
+                            class="w-10 h-10 rounded-2xl bg-white text-[#1E88E5] shadow-sm flex items-center justify-center text-base shrink-0 border border-sky-100">
+                            <i class="fa-solid fa-stopwatch"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-slate-900 leading-tight">Hitung Mundur Hari-H</p>
+                            <p id="mobileReminderDate" class="text-[11px] text-slate-500 truncate mt-0.5">Tanggal belum ditentukan</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0 font-bold text-xs">
+                        <span class="mobile-countdown-pill px-2 py-1 rounded-lg text-[#1E88E5]">H-</span>
+                        <span id="mobileReminderDays" class="mobile-countdown-pill px-2.5 py-1 rounded-lg min-w-[34px] text-center">-</span>
+                        <span class="text-[10px] text-slate-500 font-semibold ml-0.5">Hari</span>
+                    </div>
+                </div>
 
                 <!-- Quick Mobile Welcome & Quick Input Banner -->
                 <div
-                    class="bg-gradient-to-br from-charcoal via-stone-900 to-charcoal text-white rounded-3xl p-5 sm:p-7 shadow-luxury border border-gold/30 relative overflow-hidden">
+                    class="mobile-hero-blue bg-gradient-to-br from-charcoal via-stone-900 to-charcoal text-white rounded-3xl p-5 sm:p-7 shadow-luxury border border-gold/30 relative overflow-hidden">
                     <div
                         class="absolute -right-12 -top-12 w-48 h-48 bg-gold/15 rounded-full blur-2xl pointer-events-none">
                     </div>
@@ -451,7 +890,7 @@
                                 </div>
                                 <span
                                     class="w-9 h-9 rounded-xl bg-champagne text-gold-dark flex items-center justify-center text-sm">
-                                    <i class="fa-solid fa-chart-Simple"></i>
+                                    <i class="fa-solid fa-chart-simple"></i>
                                 </span>
                             </div>
 
@@ -607,7 +1046,7 @@
 
                 <!-- Top Vendor Summary Card -->
                 <div
-                    class="bg-gradient-to-br from-charcoal via-stone-900 to-charcoal text-white rounded-3xl p-5 sm:p-7 shadow-luxury border border-gold/30 relative overflow-hidden">
+                    class="mobile-hero-blue bg-gradient-to-br from-charcoal via-stone-900 to-charcoal text-white rounded-3xl p-5 sm:p-7 shadow-luxury border border-gold/30 relative overflow-hidden">
                     <div
                         class="absolute -right-12 -top-12 w-48 h-48 bg-gold/15 rounded-full blur-2xl pointer-events-none">
                     </div>
@@ -782,7 +1221,7 @@
 
                 <!-- KUA Header Banner & Progress Summary -->
                 <div
-                    class="bg-gradient-to-br from-charcoal via-stone-900 to-charcoal text-white rounded-3xl p-5 sm:p-7 shadow-luxury border border-gold/30 relative overflow-hidden">
+                    class="mobile-hero-blue bg-gradient-to-br from-charcoal via-stone-900 to-charcoal text-white rounded-3xl p-5 sm:p-7 shadow-luxury border border-gold/30 relative overflow-hidden">
                     <div
                         class="absolute -right-12 -top-12 w-48 h-48 bg-gold/15 rounded-full blur-2xl pointer-events-none">
                     </div>
@@ -907,7 +1346,7 @@
          MOBILE BOTTOM NAVIGATION BAR (App-like feel on HP < lg)
          ========================================== -->
     <nav
-        class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-stone-200/90 shadow-bottom-nav px-2 py-1.5 flex items-center justify-around select-none">
+        class="mobile-bottom-nav lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-stone-200/90 shadow-bottom-nav px-2 py-1.5 flex items-center justify-around select-none">
         <button onclick="switchTab('dashboard')" id="mob-nav-dashboard"
             class="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-gold-dark font-semibold transition">
             <i class="fa-solid fa-chart-pie text-lg"></i>
@@ -942,7 +1381,7 @@
     <!-- Mobile Floating Quick Action Button -->
     <div class="lg:hidden fixed bottom-20 right-4 z-40">
         <button onclick="openTransactionModal('expense')"
-            class="w-13 h-13 rounded-full bg-charcoal hover:bg-gold text-gold-light hover:text-white shadow-gold-glow border-2 border-gold/40 flex items-center justify-center text-lg p-3.5 transition transform active:scale-95 shadow-xl"
+            class="mobile-fab-btn w-13 h-13 rounded-full bg-charcoal hover:bg-gold text-gold-light hover:text-white shadow-gold-glow border-2 border-gold/40 flex items-center justify-center text-lg p-3.5 transition transform active:scale-95 shadow-xl"
             aria-label="Tambah Transaksi">
             <i class="fa-solid fa-plus"></i>
         </button>
@@ -1399,16 +1838,20 @@
 
             /* 2. Fallback to Vercel Serverless Proxy / Standalone REST API */
             try {
-                const query = '?action=' + encodeURIComponent(action) + '&params=' + encodeURIComponent(JSON.stringify(params));
-                const res = await fetch('/api/gas' + query);
+                const res = await fetch('/api/gas', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    cache: 'no-store',
+                    body: JSON.stringify({ action, params })
+                });
+                const data = await res.json().catch(() => null);
                 if (!res.ok) {
-                    const errData = await res.json().catch(() => ({ message: res.statusText }));
-                    throw new Error(errData.message || 'API Proxy Error');
+                    throw new Error((data && data.message) || res.statusText || 'API Proxy Error');
                 }
-                return await res.json();
+                return data;
             } catch (err) {
                 console.warn('Backend call fallback warning for ' + action + ':', err);
-                return null;
+                return { success: false, message: err && err.message ? err.message : 'Gagal terhubung ke server.' };
             }
         }
 
@@ -1503,6 +1946,7 @@
         function updateProfileHeader() {
             const today = new Date();
             let diffDaysText = '-';
+            let diffDaysNum = '-';
             let dateStr = 'Belum ditentukan';
             if (appState.weddingDate) {
                 const wedding = new Date(appState.weddingDate);
@@ -1510,6 +1954,7 @@
                     const diffDays = Math.max(0, Math.ceil((wedding - today) / (1000 * 60 * 60 * 24)));
                     dateStr = wedding.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
                     diffDaysText = `${diffDays} Hari Lagi`;
+                    diffDaysNum = `${diffDays}`;
                 }
             }
 
@@ -1518,6 +1963,10 @@
             document.getElementById('sidebarWeddingDate').innerHTML = `<i class="fa-regular fa-calendar text-gold mr-1.5"></i>${dateStr}`;
             document.getElementById('sidebarCountdown').textContent = diffDaysText;
             document.getElementById('mobileCountdownText').textContent = `${dateStr} • ${diffDaysText}`;
+            const remDateEl = document.getElementById('mobileReminderDate');
+            if (remDateEl) remDateEl.textContent = dateStr === 'Belum ditentukan' ? 'Ketuk untuk atur tanggal Hari-H' : `Jadwal akad: ${dateStr}`;
+            const remDaysEl = document.getElementById('mobileReminderDays');
+            if (remDaysEl) remDaysEl.textContent = diffDaysNum;
             document.getElementById('dashTargetBudget').textContent = formatIDR(appState.targetBudget || 0);
         }
 
